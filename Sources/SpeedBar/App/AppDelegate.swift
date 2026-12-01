@@ -192,6 +192,7 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSPopoverDelegate {
     private static func tab<V: View>(_ label: String, _ symbol: String, _ view: V) -> NSTabViewItem {
         let host = NSHostingController(rootView: view)
         host.sizingOptions = [.preferredContentSize]
+        host.title = label  // propagated to the window title by the tab controller
         let item = NSTabViewItem(viewController: host)
         item.label = label
         item.image = NSImage(systemSymbolName: symbol, accessibilityDescription: label)

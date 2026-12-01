@@ -2,9 +2,19 @@
 
 A minimal menu bar speed test for macOS 26+ with a horizontal Liquid Glass popover.
 
+<p align="center">
+  <img src="docs/screenshots/popover-result.png" alt="SpeedBar popover after a finished test, showing the speedometer, download and upload results, throughput chart, ping and jitter" width="720">
+</p>
+
 - **Left click** the menu bar gauge to open the popover. It either starts a test right away or shows a **Start** button, depending on *Settings → General → Start test automatically*.
 - **Right click** for a quick menu (Start/Stop, last result, Settings, Quit).
 - It measures ping, jitter, download and upload against Cloudflare's public speed test edge (`speed.cloudflare.com`), using parallel streams and skipping a warm-up window.
+
+## Screenshots
+
+| Start screen (auto-start off) | Settings |
+| --- | --- |
+| <img src="docs/screenshots/popover-start.png" alt="SpeedBar popover before a test, with the lightning Start button in the speedometer and the last result on the right" width="440"> | <img src="docs/screenshots/settings-general.png" alt="SpeedBar Settings window, General tab" width="330"> |
 
 ## Build & run
 
