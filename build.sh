@@ -1,11 +1,15 @@
 #!/bin/zsh
-# Builds SpeedBar.app into ./build. Usage: ./build.sh [--run] [--install]
+# Builds SpeedBar.app into ./build.
+# Usage: ./build.sh [--universal] [--run] [--install]
+#   --universal  build for Apple silicon and Intel (used for releases)
 set -euo pipefail
 cd "$(dirname "$0")"
 
 APP="build/SpeedBar.app"
-swift build -c release
-BIN="$(swift build -c release --show-bin-path)/SpeedBar"
+ARCH_FLAGS=()
+[[ " $* " == *" --universal "* ]] && ARCH_FLAGS=(--arch arm64 --arch x86_64)
+swift build -c release "${ARCH_FLAGS[@]}"
+BIN="$(swift build -c release "${ARCH_FLAGS[@]}" --show-bin-path)/SpeedBar"
 
 [[ -f Support/AppIcon.icns ]] || swift scripts/make-icon.swift Support/AppIcon.icns
 

@@ -16,6 +16,29 @@ A minimal menu bar speed test for macOS 26+ with a horizontal Liquid Glass popov
 | --- | --- |
 | <img src="docs/screenshots/popover-start.png" alt="SpeedBar popover before a test, with the lightning Start button in the speedometer and the last result on the right" width="440"> | <img src="docs/screenshots/settings-general.png" alt="SpeedBar Settings window, General tab" width="330"> |
 
+## Install
+
+1. Download `SpeedBar-<version>.dmg` from the [Releases](https://github.com/Salmansaif/SpeedBar/releases) page.
+2. Open it and drag **SpeedBar** onto **Applications**.
+3. Open SpeedBar from Applications. A gauge icon appears in the menu bar (there is no Dock icon).
+
+**First launch:** SpeedBar is not notarized by Apple, so macOS blocks it the first time with a message that it can't verify the app. To allow it once:
+
+- Click **Done**, open **System Settings → Privacy & Security**, scroll to **Security**, click **Open Anyway** next to SpeedBar, and confirm.
+- Or, in Terminal:
+
+  ```bash
+  xattr -dr com.apple.quarantine /Applications/SpeedBar.app
+  ```
+
+Requires macOS 26 or later; runs natively on Apple silicon and Intel.
+
+**Uninstall:** quit SpeedBar (right-click the menu bar icon → Quit), then move it from Applications to the Trash. To also remove its settings and history:
+
+```bash
+defaults delete app.speedbar.menubar
+```
+
 ## Build & run
 
 ```bash
@@ -24,6 +47,14 @@ A minimal menu bar speed test for macOS 26+ with a horizontal Liquid Glass popov
 ```
 
 Requires Xcode 26+ (Swift 6.2+). The app is ad-hoc signed and has no Dock icon (`LSUIElement`).
+
+To build the installer (universal app packaged as `build/SpeedBar-<version>.dmg`):
+
+```bash
+scripts/make-dmg.sh
+```
+
+The version comes from `CFBundleShortVersionString` in `Support/Info.plist`.
 
 ## Settings
 
